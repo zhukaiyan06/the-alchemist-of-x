@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 核心色彩变量 */
+  --color-abyss: #050505;
+  --color-sulfur: #D4AF37;
+  --color-sulfur-glow: #FFD700;
+  --color-parchment: #F4E4C1;
+  
+  /* 情绪色 */
+  --emotion-sorrow: #5C6BC0;
+  --emotion-calm: #78909C;
+  --emotion-fury: #D32F2F;
+  --emotion-euphoria: #FFB300;
+  
+  /* 玻璃态 */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(212, 175, 55, 0.15);
+  --glass-blur: 20px;
+  
+  /* 黄金比例间距 */
+  --phi: 1.618;
+  --gap-sm: 0.618rem;
+  --gap-md: 1rem;
+  --gap-lg: 1.618rem;
+  --gap-xl: 2.618rem;
+}
+
+/* 全局重置 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-abyss);
+  color: var(--color-parchment);
+  font-family: 'Crimson Text', Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   滚动条美化 - 魔法风格
+   ═══════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #D4AF37 0%, #9A7D26 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FFD700 0%, #D4AF37 100%);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   玻璃态卡片
+   ═══════════════════════════════════════════════════════════ */
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 16px;
+  }
+
+  .glass-card-hover {
+    @apply glass-card;
+    transition: all 0.3s ease;
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.1);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   古典相框效果
+   ═══════════════════════════════════════════════════════════ */
+@layer components {
+  .gilded-frame {
+    position: relative;
+    border: 8px solid transparent;
+    border-image: linear-gradient(
+      135deg,
+      #9A7D26 0%,
+      #D4AF37 25%,
+      #F5E6B8 50%,
+      #D4AF37 75%,
+      #9A7D26 100%
+    ) 1;
+    box-shadow: 
+      0 0 20px rgba(212, 175, 55, 0.3),
+      inset 0 0 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .gilded-frame::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  .gilded-frame::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    pointer-events: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   魔法光晕
+   ═══════════════════════════════════════════════════════════ */
+@layer utilities {
+  .magical-glow {
+    position: relative;
+  }
+
+  .magical-glow::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(
+      45deg,
+      transparent 30%,
+      rgba(212, 175, 55, 0.3) 50%,
+      transparent 70%
+    );
+    background-size: 200% 200%;
+    animation: shimmer 3s linear infinite;
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .magical-glow:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   打字机效果
+   ═══════════════════════════════════════════════════════════ */
+@layer utilities {
+  .typing-cursor::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+    color: var(--color-sulfur);
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   X (Twitter) 风格样式
+   ═══════════════════════════════════════════════════════════ */
+@layer components {
+  .tweet-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    transition: all 0.2s ease;
+  }
+
+  .tweet-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   情绪状态指示器
+   ═══════════════════════════════════════════════════════════ */
+@layer components {
+  .emotion-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    transition: all 0.5s ease;
+  }
+
+  .emotion-sorrow {
+    background: var(--emotion-sorrow);
+    box-shadow: 0 0 10px var(--emotion-sorrow);
+  }
+
+  .emotion-calm {
+    background: var(--emotion-calm);
+    box-shadow: 0 0 10px var(--emotion-calm);
+  }
+
+  .emotion-fury {
+    background: var(--emotion-fury);
+    box-shadow: 0 0 10px var(--emotion-fury);
+  }
+
+  .emotion-euphoria {
+    background: var(--emotion-euphoria);
+    box-shadow: 0 0 10px var(--emotion-euphoria);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   文本选择样式
+   ═══════════════════════════════════════════════════════════ */
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: #fff;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   焦点样式
+   ═══════════════════════════════════════════════════════════ */
+:focus-visible {
+  outline: 2px solid var(--color-sulfur);
+  outline-offset: 2px;
+}
